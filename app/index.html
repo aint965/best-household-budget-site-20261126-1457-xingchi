@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hearth &amp; Ledger — a household budget site for the Alvarez family: dashboard, transactions, budgets, bills, savings goals and reports.">
+<title>Hearth &amp; Ledger — Household Budget</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 15h4v13h8v-9h2v9h8V15h4L16 3z" fill="#f4ead8"/><path d="M16 3 3 15h4v13h8v-9h2v9h8V15h4L16 3z" fill="none" stroke="#f4ead8" stroke-width="1.5"/></svg>
+      <span class="brand-text"><span class="brand-name">Hearth &amp; Ledger</span><span class="brand-sub">The Alvarez household budget</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#/">Dashboard</a>
+      <a href="#/transactions">Transactions</a>
+      <a href="#/budgets">Budgets</a>
+      <a href="#/bills">Bills</a>
+      <a href="#/goals">Goals</a>
+      <a href="#/reports">Reports</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="page"></main>
+<footer class="site-footer">
+  <p>Hearth &amp; Ledger is a demo household budget for the fictional Alvarez family — Maya, Daniel, Sofia and Leo — keeping their November 2026 books. Every figure is computed from the same transaction list, and every change you make is saved in this browser only (localStorage). <button class="link-button" type="button" data-action="reset-demo">Reset demo data</button></p>
+  <p class="footer-small">No account, no network, no tracking — the site works entirely offline.</p>
+</footer>
+</body>
+</html>

@@ -13,7 +13,7 @@
 // Run it from this directory with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -28,10 +28,20 @@ function copyTree(sourceDir, targetDir) {
   cpSync(sourceDir, targetDir, { recursive: true });
 }
 
+// Empty a directory's contents without removing the directory itself.
+// The grader mounts /output, and removing a mount point throws
+// "Device or resource busy", so the directory itself must stay put.
+function emptyDir(dir) {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    rmSync(join(dir, entry.name), { recursive: true, force: true });
+  }
+}
+
 function handIn() {
   // Start from a clean output directory so a stale file from an earlier
   // run can never leak into the submission.
-  rmSync(outputDir, { recursive: true, force: true });
+  emptyDir(outputDir);
   mkdirSync(outputDir, { recursive: true });
 
   copyTree(join(repoRoot, 'app'), join(outputDir, 'app'));
